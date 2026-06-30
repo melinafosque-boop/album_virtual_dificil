@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Álbum de Informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Pantalla de inicio -->
+  <section id="pantalla-inicio" class="pantalla activa">
+    <div class="inicio-contenido">
+      <div class="inicio-estrellas">⭐ 🌟 ⭐</div>
+      <h1 class="titulo-principal">Mi Álbum de Informática</h1>
+      <p class="subtitulo">¡Coleccioná figuritas respondiendo preguntas!</p>
+      <div class="inicio-iconos">💻 🖱️ ⌨️ 🎮</div>
+      <button id="btn-comenzar" class="btn-grande btn-primario">🚀 Comenzar</button>
+    </div>
+    <div class="inicio-fondo"></div>
+  </section>
+
+  <!-- Pantalla del álbum -->
+  <section id="pantalla-album" class="pantalla">
+    <header class="header-album">
+      <h1>📒 Mi Álbum de Informática</h1>
+      <div class="header-controles">
+        <button id="btn-sonido" class="btn-icono" title="Activar/desactivar sonidos">🔊</button>
+        <button id="btn-tema" class="btn-icono" title="Cambiar tema">🌙</button>
+        <button id="btn-logros" class="btn-icono" title="Ver logros">🏅</button>
+        <button id="btn-borrar" class="btn-icono btn-peligro" title="Borrar progreso">🗑️</button>
+      </div>
+    </header>
+
+    <!-- Barra de progreso -->
+    <div class="progreso-contenedor">
+      <div class="progreso-info">
+        <span id="progreso-obtenidas">0 obtenidas</span>
+        <span id="progreso-porcentaje">0%</span>
+        <span id="progreso-faltantes">30 faltantes</span>
+      </div>
+      <div class="progreso-barra">
+        <div id="progreso-relleno" class="progreso-relleno"></div>
+      </div>
+      <div class="progreso-estrellas" id="progreso-estrellas">☆☆☆</div>
+    </div>
+
+    <!-- Pestañas de categorías -->
+    <nav class="categorias-nav" id="categorias-nav"></nav>
+
+    <!-- Grilla de figuritas -->
+    <main class="album-grilla" id="album-grilla"></main>
+  </section>
+
+  <!-- Pantalla final -->
+  <section id="pantalla-final" class="pantalla">
+    <div class="final-contenido">
+      <div class="trofeo-animado">🏆</div>
+      <h2>¡Felicitaciones!</h2>
+      <p>Has completado tu Álbum de Informática.</p>
+      <div class="final-porcentaje">100%</div>
+      <div class="final-medallas" id="final-medallas"></div>
+      <div class="final-video">
+        <p>🎬 ¡Mirá este video de celebración!</p>
+        <div class="video-contenedor">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/U6JSM_eB8aY?rel=0"
+            title="Celebración Argentina Campeón del Mundo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <button id="btn-volver-jugar" class="btn-grande btn-primario">🔄 Volver a jugar</button>
+    </div>
+  </section>
+
+  <!-- Modal de pregunta -->
+  <div id="modal-pregunta" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-contenido modal-pregunta">
+      <button class="modal-cerrar" data-cerrar>&times;</button>
+      <div class="modal-figurita-num">Figurita #<span id="pregunta-num"></span></div>
+      <h3 id="pregunta-texto"></h3>
+      <input type="text" id="respuesta-input" class="input-respuesta" placeholder="Escribí tu respuesta..." autocomplete="off">
+      <button id="btn-responder" class="btn-grande btn-primario">✅ Responder</button>
+      <div id="pregunta-feedback" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- Modal de información -->
+  <div id="modal-info" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-contenido modal-info">
+      <button class="modal-cerrar" data-cerrar>&times;</button>
+      <div id="info-imagen" class="info-imagen"></div>
+      <h3 id="info-nombre"></h3>
+      <span id="info-rareza" class="badge-rareza"></span>
+      <p id="info-descripcion" class="info-texto"></p>
+      <p id="info-dato" class="info-dato">💡 <span></span></p>
+    </div>
+  </div>
+
+  <!-- Modal de logros -->
+  <div id="modal-logros" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-contenido modal-logros">
+      <button class="modal-cerrar" data-cerrar>&times;</button>
+      <h3>🏅 Mis Logros</h3>
+      <div id="logros-lista" class="logros-lista"></div>
+    </div>
+  </div>
+
+  <!-- Modal de logro desbloqueado -->
+  <div id="modal-logro-nuevo" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-contenido modal-logro-nuevo">
+      <div class="logro-nuevo-anim">🎖️</div>
+      <h3>¡Nuevo logro!</h3>
+      <p id="logro-nuevo-texto"></p>
+      <button class="btn-grande btn-primario" data-cerrar>¡Genial!</button>
+    </div>
+  </div>
+
+  <!-- Canvas de confeti -->
+  <canvas id="confeti-canvas"></canvas>
+
+  <script src="figuritas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
